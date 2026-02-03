@@ -1,0 +1,138 @@
+<div class="container-fluid py-4 animate-premium">
+    <!-- Action Bar -->
+    <div class="app-action-bar d-flex align-items-center mb-5">
+        <button class="btn btn-outline-primary btn-icon-only rounded-circle mr-3 shadow-sm hover-translate-y"
+            routerLink="/browse-courts" title="Retour aux terrains">
+            <i class="fas fa-chevron-left" style="font-size: 0.8rem;"></i>
+        </button>
+        <div>
+            <h2 class="h4 font-weight-bold mb-0 text-dark">Réservation de Créneau</h2>
+            <p class="text-xs text-muted font-weight-bold uppercase ls-1 mb-0 opacity-7">Personnalisez votre session de
+                jeu</p>
+        </div>
+    </div>
+
+    <div *ngIf="loading" class="d-flex flex-column align-items-center justify-content-center py-5">
+        <div class="spinner-border text-primary shadow-sm" style="width: 3rem; height: 3rem; border-width: 0.25rem;">
+        </div>
+        <p class="mt-4 font-weight-bold text-primary ls-1 uppercase text-xs">Préparation de l'excellence...</p>
+    </div>
+
+    <!-- Fiche Terrain Section -->
+    <div *ngIf="!loading && terrain" class="row">
+        <div class="col-xl-4 col-lg-5 mb-4">
+            <div class="card card-premium overflow-hidden sticky-top" style="top: 2rem; z-index: 10;">
+                <!-- Fixed Height Image Header -->
+                <div class="position-relative" style="height: 280px; background: #1e293b; overflow: hidden;">
+                    <img [src]="terrain.imageUrl || 'assets/images/court-panoramique.jpg'" class="w-100 h-100"
+                        style="object-fit: cover; opacity: 0.9; min-width: 100%;"
+                        onerror="this.src='https://images.unsplash.com/photo-1554068865-24cecd4e34b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'">
+
+                    <!-- Improved Overlay with stronger gradient for readability -->
+                    <div class="card-img-overlay d-flex flex-column justify-content-end p-4"
+                        style="background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.4) 60%, transparent 100%);">
+
+                        <div class="mb-2">
+                            <span class="badge badge-pill badge-success shadow-sm"
+                                style="font-weight: 800; padding: 0.5rem 1rem; font-size: 0.75rem; border: 1px solid rgba(255,255,255,0.1);">
+                                {{ terrain.prixHoraire }} DT / HEURE
+                            </span>
+                        </div>
+
+                        <h1 class="h3 text-white font-weight-bold mb-1"
+                            style="line-height: 1.2; letter-spacing: -0.5px;">
+                            {{ terrain.nom }}
+                        </h1>
+                        <div class="d-flex align-items-center">
+                            <span class="badge-dot mr-2"><i class="bg-success"></i></span>
+                            <span class="text-white opacity-8 text-xs font-weight-bold ls-1 uppercase">Terrain Premium
+                                Certifié</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Body with perfect spacing -->
+                <div class="card-body p-4 bg-white">
+                    <div class="d-flex align-items-center mb-4 transition-all hover-translate-x">
+                        <div class="icon-neon icon-neon-primary mr-3 flex-shrink-0"
+                            style="width: 3.2rem; height: 3.2rem;">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div style="line-height: 1.4;">
+                            <span
+                                class="text-xs text-muted font-weight-bold uppercase ls-1 d-block mb-1">Localisation</span>
+                            <div class="font-weight-bold text-dark" style="font-size: 1rem;">{{ terrain.lieu || 'Marsa
+                                Centre' }}</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-4 transition-all hover-translate-x">
+                        <div class="icon-neon icon-neon-warning mr-3 flex-shrink-0"
+                            style="width: 3.2rem; height: 3.2rem;">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div style="line-height: 1.4;">
+                            <span
+                                class="text-xs text-muted font-weight-bold uppercase ls-1 d-block mb-1">Disponibilité</span>
+                            <div class="font-weight-bold text-dark" style="font-size: 1rem;">06:00 — 22:00</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center transition-all hover-translate-x">
+                        <div class="icon-neon icon-neon-success mr-3 flex-shrink-0"
+                            style="width: 3.2rem; height: 3.2rem;">
+                            <i class="fas fa-check-double"></i>
+                        </div>
+                        <div style="line-height: 1.4;">
+                            <span class="text-xs text-muted font-weight-bold uppercase ls-1 d-block mb-1">Type de
+                                terrain</span>
+                            <div class="font-weight-bold text-dark" style="font-size: 1rem;">{{ terrain.type || 'Padel
+                                Panoramique' }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slot Grid Section -->
+        <div class="col-xl-8 col-lg-7">
+            <div class="d-flex align-items-center justify-content-between mb-4 mt-lg-0 mt-4">
+                <h3 class="h4 font-weight-bold text-dark mb-0">Sélectionnez un créneau</h3>
+                <span class="text-xs text-muted font-weight-bold uppercase ls-1">{{ creneaux.length }} options
+                    disponibles</span>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-6 col-xl-4 mb-4" *ngFor="let creneau of creneaux">
+                    <div class="slot-card h-100" [ngClass]="creneau.disponible ? 'available' : 'booked'"
+                        (click)="creneau.disponible && makeReservation(creneau.idCreneau)">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <span class="badge-premium"
+                                [ngClass]="creneau.disponible ? 'badge-premium-success' : 'badge-premium-danger'">
+                                <i class="fas fa-circle mr-2" style="font-size: 0.5rem;"></i>
+                                {{ creneau.disponible ? 'Disponible' : 'Réservé' }}
+                            </span>
+                        </div>
+                        <div class="time-label">{{ creneau.heureDebut | date:'HH:mm' }}</div>
+                        <div class="time-range">jusqu'à {{ creneau.heureFin | date:'HH:mm' }}</div>
+
+                        <div class="mt-4" *ngIf="creneau.disponible">
+                            <button class="btn btn-primary btn-block btn-sm shadow-sm py-2">
+                                RÉSERVER <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 py-5 text-center" *ngIf="creneaux.length === 0">
+                    <div class="icon-neon icon-neon-info mx-auto mb-4"
+                        style="width: 5rem; height: 5rem; font-size: 2rem;">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <h4 class="font-weight-bold text-dark">Aucun créneau disponible</h4>
+                    <p class="text-muted">Veuillez revenir plus tard ou choisir un autre terrain.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

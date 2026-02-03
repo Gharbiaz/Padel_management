@@ -1,0 +1,22 @@
+.fiche-terrain-container {
+    border: 3px solid #000;
+    font-family: 'Times New Roman', serif;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+.table-bordered th,
+.table-bordered td {
+    border: 2px solid #000 !important;
+}
+
+.status-libre {
+    font-weight: bold;
+}
+
+.btn-outline-danger:hover {
+    background-color: #dc3545;
+    color: white !important;
+}

@@ -1,0 +1,26 @@
+/* Global Footer Styles */
+.footer {
+    padding: 2.5rem 0;
+    background: transparent;
+    width: 100%;
+    position: relative;
+    z-index: 100;
+}
+
+.copyright {
+    font-size: .875rem;
+}
+
+/* Ensure links are readable on dark backgrounds (like Auth) and light (Dashboard) */
+.footer .nav-link,
+.footer .copyright {
+    color: #8898aa !important;
+    /* Default Argon gray */
+    transition: color 0.15s ease;
+}
+
+.footer .nav-link:hover,
+.footer .copyright a:hover {
+    color: #5e72e4 !important;
+    /* Primary color on hover */
+}

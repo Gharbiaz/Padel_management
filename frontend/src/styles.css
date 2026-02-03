@@ -1,0 +1,103 @@
+/* Main styles.css */
+/* Argon Dashboard Theme Import */
+@import "./assets/theme/argon.css";
+
+/* --- PREMIUM UI OVERRIDES --- */
+
+/* Glassmorphism & Auth Page */
+.bg-gradient-auth {
+  background: linear-gradient(135deg, #11c1ef 0%, #1171ef 100%) !important;
+  min-height: 100vh;
+  padding-bottom: 2rem;
+}
+
+.card-modern {
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 1.5rem !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.3s ease;
+}
+
+.card-modern:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Premium Tables */
+.table-premium-wrapper {
+  background: #ffffff;
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.table-premium {
+  margin-bottom: 0;
+}
+
+.table-premium thead th {
+  background-color: #f8f9fe;
+  color: #8898aa;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #e9ecef !important;
+}
+
+.table-premium tbody td {
+  padding: 1.25rem 1.5rem;
+  vertical-align: middle;
+  border-bottom: 1px solid #f6f9fc;
+  transition: background 0.2s ease;
+}
+
+.table-premium tbody tr:hover td {
+  background-color: #f8faff;
+}
+
+.table-premium .badge {
+  padding: 0.5em 0.8em;
+  border-radius: 30px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.auth-wrapper {
+  padding-top: 8rem;
+  padding-bottom: 4rem;
+}
+
+/* Buttons */
+.btn-premium {
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 0.6rem 2rem;
+  transition: all 0.3s ease;
+}
+
+.btn-premium:hover {
+  transform: scale(1.02);
+}

@@ -1,0 +1,46 @@
+/* Local Premium Utilities for Admin Dashboard */
+.badge-soft-success {
+    background-color: rgba(45, 206, 137, 0.15) !important;
+    color: #2dce89 !important;
+}
+
+.badge-soft-primary {
+    background-color: rgba(94, 114, 228, 0.15) !important;
+    color: #5e72e4 !important;
+}
+
+.badge-soft-warning {
+    background-color: rgba(251, 99, 64, 0.15) !important;
+    color: #fb6340 !important;
+}
+
+.bg-secondary-light {
+    background-color: #f8fafc !important;
+}
+
+.bg-gradient-info {
+    background: linear-gradient(87deg, #11cdef 0, #1171ef 100%) !important;
+}
+
+.hover-translate-y:hover {
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+}
+
+.hover-translate-x:hover {
+    transform: translateX(5px);
+    transition: all 0.3s ease;
+}
+
+.display-4 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+}
+
+.ls-1 {
+    letter-spacing: 1px;
+}
+
+.uppercase {
+    text-transform: uppercase;
+}

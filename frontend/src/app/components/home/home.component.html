@@ -1,0 +1,262 @@
+<!-- Clean Rebuild of Home Page -->
+
+<div class="content-wrapper">
+
+    <!-- GUEST VIEW -->
+    <div *ngIf="!authService.isLoggedIn()">
+        <!-- Hero Section -->
+        <header class="header-premium">
+            <div class="container py-lg-5">
+                <div class="row align-items-center">
+                    <div class="col-lg-7 text-center text-lg-left animate-in-left">
+                        <span class="badge badge-pill badge-info px-3 py-2 mb-3 text-uppercase font-weight-bold"
+                            style="letter-spacing: 2px;">
+                            Premium Experience
+                        </span>
+                        <h1 class="display-1 text-white mb-4">
+                            Prenez le <span class="text-info">Contrôle</span><br>du Terrain.
+                        </h1>
+                        <p class="text-white h4 opacity-8 mb-5 font-weight-light"
+                            style="max-width: 550px; line-height: 1.6;">
+                            Réservez instantanément les terrains de padel les plus exclusifs de Tunisie. Rejoignez
+                            l'élite aujourd'hui.
+                        </p>
+                        <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+                            <a routerLink="/register" class="btn btn-info btn-lg px-5 py-3 shadow-lg mb-3 mb-sm-0"
+                                style="border-radius: 1rem;">
+                                <i class="fas fa-rocket mr-2"></i> Commencer
+                            </a>
+                            <a routerLink="/login" class="btn btn-outline-white btn-lg px-5 py-3 ml-lg-3 bg-blur"
+                                style="border-radius: 1rem;">
+                                Connexion
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 d-none d-lg-block animate-in delay-100">
+                        <div class="icon-neon mx-auto"
+                            style="width: 300px; height: 300px; background: rgba(255,255,255,0.05); font-size: 8rem;">
+                            <i class="fas fa-table-tennis text-info opacity-5"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container py-6" style="margin-top: -60px;">
+            <!-- Simple Feature Row -->
+            <div class="row mb-7 text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="card card-premium p-4 border-0">
+                        <i class="fas fa-bolt text-info h2 mb-3"></i>
+                        <h5 class="font-weight-bold">Rapide</h5>
+                        <p class="text-muted text-sm mb-0">Réservez en moins de 30 secondes.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card card-premium p-4 border-0">
+                        <i class="fas fa-gem text-primary h2 mb-3"></i>
+                        <h5 class="font-weight-bold">Premium</h5>
+                        <p class="text-muted text-sm mb-0">Terrains certifiés WPT.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card card-premium p-4 border-0">
+                        <i class="fas fa-shield-alt text-success h2 mb-3"></i>
+                        <h5 class="font-weight-bold">Sécurisé</h5>
+                        <p class="text-muted text-sm mb-0">Paiement et gestion garantie.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terrains Section -->
+            <section class="mb-5">
+                <div class="text-center mb-6">
+                    <h2 class="h1 font-weight-bold text-dark">Nos Terrains</h2>
+                    <div class="mx-auto bg-info mt-2" style="width: 60px; height: 3px; border-radius: 2px;"></div>
+                </div>
+
+                <div class="row">
+                    <div class="col-xl-4 col-md-6 mb-5 d-flex align-items-stretch" *ngFor="let terrain of terrains">
+                        <div class="card-premium overflow-hidden d-flex flex-column w-100 shadow-sm">
+                            <div class="terrain-img-container">
+                                <img [src]="terrain.imageUrl || 'assets/images/court-panoramique.jpg'"
+                                    class="terrain-img"
+                                    onerror="this.src='https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=800&q=80'">
+                                <div class="position-absolute p-3 d-flex justify-content-between w-100" style="top: 0;">
+                                    <span class="badge badge-info shadow-none px-2 py-1 text-xxs font-weight-bold">
+                                        {{ terrain.type || 'EXPERT' }}
+                                    </span>
+                                    <span
+                                        class="badge badge-white shadow-sm px-2 py-1 text-xxs font-weight-bold text-dark">
+                                        {{ terrain.prixHoraire }} DT/H
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="mb-3">
+                                    <h4 class="h5 font-weight-bold text-dark mb-1">{{ terrain.nom }}</h4>
+                                    <small class="text-muted font-weight-bold uppercase" style="letter-spacing: 1px;">
+                                        <i class="fas fa-map-marker-alt text-info mr-1"></i> {{ terrain.lieu || 'Tunis'
+                                        }}
+                                    </small>
+                                </div>
+                                <p class="text-muted text-sm mb-4">
+                                    {{ terrain.description || 'Vivez une expérience unique sur un terrain aux normes
+                                    internationales.' }}
+                                </p>
+                                <div class="mt-auto pt-3 border-top d-flex align-items-center justify-content-between">
+                                    <div class="d-flex align-items-center">
+                                        <span class="badge badge-dot mr-2"><i class="bg-success"
+                                                style="width: 7px; height: 7px;"></i></span>
+                                        <span
+                                            class="text-xxs font-weight-bold text-dark uppercase ls-1">Disponible</span>
+                                    </div>
+                                    <button class="btn btn-info btn-sm shadow-sm px-4" style="border-radius: 0.75rem;"
+                                        (click)="handleReservation(terrain.idTerrain)">
+                                        Réserver
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- AUTHENTICATED USER VIEW -->
+    <div *ngIf="authService.isLoggedIn()" class="container-fluid py-5 px-lg-5 animate-in">
+        <header class="mb-5 d-flex align-items-center justify-content-between">
+            <div>
+                <h1 class="h2 font-weight-bold text-dark mb-1">Tableau de Bord</h1>
+                <p class="text-muted font-weight-bold text-xs uppercase ls-1 mb-0">Bienvenue dans votre espace membre
+                    premium</p>
+            </div>
+            <div class="d-none d-md-block">
+                <button routerLink="/browse-courts" class="btn btn-primary px-4 py-2 shadow-sm"
+                    style="border-radius: 0.75rem;">
+                    <i class="fas fa-plus mr-2"></i> Nouvelle Réservation
+                </button>
+            </div>
+        </header>
+
+        <!-- Quick Stats -->
+        <div class="row mb-5">
+            <div class="col-xl-3 col-sm-6 mb-4" *ngIf="stats">
+                <div class="card card-premium p-3 border-0 shadow-none" style="background: rgba(255,255,255,0.5);">
+                    <div class="d-flex align-items-center">
+                        <div class="icon-neon mr-3"
+                            style="width: 3rem; height: 3rem; background: rgba(94, 114, 228, 0.1); color: #5e72e4;">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div>
+                            <small class="text-muted font-weight-bold uppercase text-xxs">Réservations</small>
+                            <div class="h3 font-weight-bold text-dark mb-0">{{ stats.totalReservations || 0 }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-sm-6 mb-4">
+                <div class="card card-premium p-3 border-0 shadow-none" style="background: rgba(255,255,255,0.5);">
+                    <div class="d-flex align-items-center">
+                        <div class="icon-neon mr-3"
+                            style="width: 3rem; height: 3rem; background: rgba(17, 205, 239, 0.1); color: #11cdef;">
+                            <i class="fas fa-table-tennis"></i>
+                        </div>
+                        <div>
+                            <small class="text-muted font-weight-bold uppercase text-xxs">Terrains</small>
+                            <div class="h3 font-weight-bold text-dark mb-0">{{ terrains.length }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-sm-6 mb-4" *ngIf="stats">
+                <div class="card card-premium p-3 border-0 shadow-none" style="background: rgba(255,255,255,0.5);">
+                    <div class="d-flex align-items-center">
+                        <div class="icon-neon mr-3"
+                            style="width: 3rem; height: 3rem; background: rgba(45, 206, 137, 0.1); color: #2dce89;">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <small class="text-muted font-weight-bold uppercase text-xxs">Communauté</small>
+                            <div class="h3 font-weight-bold text-dark mb-0">{{ stats.totalUsers || 0 }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-sm-6 mb-4">
+                <div class="card card-premium p-3 border-0 shadow-none" style="background: rgba(255,255,255,0.5);">
+                    <div class="d-flex align-items-center">
+                        <div class="icon-neon mr-3"
+                            style="width: 3rem; height: 3rem; background: rgba(245, 54, 92, 0.1); color: #f5365c;">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div>
+                            <small class="text-muted font-weight-bold uppercase text-xxs">Grade</small>
+                            <div class="h3 font-weight-bold text-info mb-0">Elite</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Chart Space -->
+            <div class="col-xl-8 mb-4">
+                <div class="card card-premium border-0 p-4">
+                    <h5 class="font-weight-bold mb-4">Activité du Club</h5>
+                    <div class="chart" style="height: 350px;">
+                        <canvas id="reservationsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Access -->
+            <div class="col-xl-4 mb-4">
+                <div class="card card-premium border-0 p-4">
+                    <h5 class="font-weight-bold mb-4">Actions Rapides</h5>
+                    <div class="d-grid gap-3">
+                        <button class="btn btn-outline-primary btn-block py-3 mb-3" style="border-radius: 1rem;"
+                            routerLink="/my-reservations">
+                            <i class="fas fa-history mr-2"></i> Historique
+                        </button>
+                        <button class="btn btn-outline-info btn-block py-3 mb-3" style="border-radius: 1rem;"
+                            routerLink="/profile">
+                            <i class="fas fa-user-cog mr-2"></i> Mon Profil
+                        </button>
+                    </div>
+                    <div class="mt-4 pt-4 border-top">
+                        <p class="text-xs text-muted font-weight-bold mb-0">SUPPORT PREMIUM</p>
+                        <p class="text-sm font-weight-bold text-dark">Contactez un conseiller 24/7</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mini Grid Suggérés -->
+        <section class="mt-5">
+            <h4 class="font-weight-bold mb-4">Réservez à nouveau</h4>
+            <div class="row">
+                <div class="col-xl-3 col-lg-4 col-md-6 mb-4" *ngFor="let terrain of terrains | slice:0:4">
+                    <div class="card card-premium shadow-none border d-flex flex-row p-2 align-items-center"
+                        style="background: rgba(255,255,255,0.3); border-color: rgba(0,0,0,0.05) !important;">
+                        <img [src]="terrain.imageUrl || 'assets/images/court-panoramique.jpg'" class="rounded-lg mr-3"
+                            style="width: 60px; height: 60px; object-fit: cover;">
+                        <div class="min-width-0 flex-grow-1 mr-2">
+                            <div class="text-sm font-weight-bold text-dark text-truncate">{{ terrain.nom }}</div>
+                            <div class="text-xxs text-muted font-weight-bold uppercase">{{ terrain.prixHoraire }} DT/H
+                            </div>
+                        </div>
+                        <button class="btn btn-info btn-sm p-1 rounded-circle" style="width: 25px; height: 25px;"
+                            (click)="handleReservation(terrain.idTerrain)">
+                            <i class="fas fa-chevron-right" style="font-size: 0.6rem;"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</div>
+<br><br>

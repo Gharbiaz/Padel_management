@@ -1,0 +1,30 @@
+<nav class="navbar navbar-top">
+    <div class="container-fluid d-flex align-items-center justify-content-between px-0">
+
+        <!-- Toggle (Mobile) -->
+        <div class="d-xl-none mr-3 cursor-pointer" id="sidenav-toggler">
+            <i class="fas fa-bars text-primary" style="font-size: 1.25rem;"></i>
+        </div>
+
+        <!-- Search -->
+        <div class="d-none d-md-flex flex-grow-1 justify-content-center">
+            <div class="input-group-search">
+                <i class="fas fa-search text-muted mr-3"></i>
+                <input type="text" placeholder="Rechercher un terrain, un club...">
+            </div>
+        </div>
+
+        <!-- Profile -->
+        <div class="d-flex align-items-center ml-auto">
+            <div class="media d-flex align-items-center cursor-pointer">
+                <div class="avatar bg-primary text-white shadow-sm mr-2">
+                    {{ (currentUser?.nom || 'U').substring(0,1).toUpperCase() }}
+                </div>
+                <div class="d-none d-lg-block">
+                    <span class="text-sm font-weight-bold text-dark">{{ currentUser?.nom || 'Profil' }}</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</nav>

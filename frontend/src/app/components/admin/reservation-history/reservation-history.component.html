@@ -1,0 +1,61 @@
+<div class="container mt-4">
+    <h2 class="mb-4">📜 Historique des Réservations</h2>
+
+    <div class="mb-3">
+        <label class="form-label">Filtrer par statut:</label>
+        <select class="form-select" [(ngModel)]="filterStatut" (change)="applyFilter()">
+            <option value="ALL">Tous</option>
+            <option value="EN_ATTENTE">En Attente</option>
+            <option value="VALIDE">Validé</option>
+            <option value="REFUSE">Refusé</option>
+            <option value="ANNULE">Annulé</option>
+        </select>
+    </div>
+
+    <div *ngIf="loading" class="text-center">
+        <div class="spinner-border"></div>
+    </div>
+
+    <div *ngIf="!loading" class="table-premium-wrapper animate-fade-in">
+        <table class="table table-premium align-items-center table-flush">
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Adhérent</th>
+                    <th scope="col">Terrain</th>
+                    <th scope="col">Créneau</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Statut</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let reservation of filteredReservations">
+                    <td class="font-weight-bold text-muted">#{{ reservation.id }}</td>
+                    <td class="font-weight-bold text-dark">{{ reservation.adherent?.nom || 'N/A' }}</td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div class="icon icon-shape bg-gradient-primary text-white rounded-circle shadow-sm mr-2"
+                                style="width: 24px; height: 24px; font-size: 0.6rem;">
+                                <i class="fas fa-table-tennis"></i>
+                            </div>
+                            {{ reservation.terrain?.nom || 'N/A' }}
+                        </div>
+                    </td>
+                    <td>
+                        <span class="text-muted"><i class="far fa-clock mr-1"></i></span>
+                        {{ reservation.creneau?.heureDebut }} - {{ reservation.creneau?.heureFin }}
+                    </td>
+                    <td>{{ reservation.dateReservation | date:'short' }}</td>
+                    <td>
+                        <span class="badge" [ngClass]="getStatusBadgeClass(reservation.statut)">
+                            {{ getStatusLabel(reservation.statut) }}
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div *ngIf="filteredReservations.length === 0" class="alert alert-info border-0 rounded-0 m-0">
+            Aucune réservation trouvée.
+        </div>
+    </div>
+</div>

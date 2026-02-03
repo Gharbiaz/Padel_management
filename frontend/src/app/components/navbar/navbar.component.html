@@ -1,0 +1,116 @@
+<nav class="sidenav" id="sidenav-main">
+    <div class="sidenav-header mb-4">
+        <a class="d-flex align-items-center px-4" routerLink="/">
+            <div class="icon-neon icon-neon-primary mr-3 pulse-premium"
+                style="width: 3.2rem; height: 3.2rem; font-size: 1.4rem; background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(168, 85, 247, 0.2) 100%);">
+                <i class="fas fa-table-tennis text-primary"></i>
+            </div>
+            <div class="brand-text">
+                <h1 class="text-primary font-weight-bold mb-0"
+                    style="font-size: 1.5rem; letter-spacing: -0.5px; color: #0f172a !important; line-height: 1;">PADEL
+                </h1>
+                <div class="d-flex align-items-center">
+                    <span class="badge badge-primary-soft text-xxs font-weight-bold uppercase ls-1 py-0 px-1 mr-1"
+                        style="font-size: 0.55rem; background: rgba(99, 102, 241, 0.1); border-radius: 4px;">CLUB</span>
+                    <span class="text-xs text-muted font-weight-bold uppercase ls-1"
+                        style="font-size: 0.6rem; opacity: 0.6;">PREMIUM</span>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="navbar-inner px-3">
+        <!-- Navigation -->
+        <ul class="navbar-nav">
+            <!-- Guest Links -->
+            <ng-container *ngIf="!authService.isLoggedIn()">
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/login" routerLinkActive="active">
+                        <i class="fas fa-sign-in-alt text-info"></i>
+                        <span>Se connecter</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/register" routerLinkActive="active">
+                        <i class="fas fa-user-plus text-primary"></i>
+                        <span>S'inscrire</span>
+                    </a>
+                </li>
+            </ng-container>
+
+            <!-- Authenticated Accueil -->
+            <li class="nav-item" *ngIf="authService.isLoggedIn()">
+                <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                    <i class="fas fa-home text-primary"></i>
+                    <span class="font-weight-bold">Accueil</span>
+                </a>
+            </li>
+        </ul>
+
+        <hr class="my-4" *ngIf="authService.isLoggedIn()">
+
+        <!-- Admin -->
+        <div *ngIf="authService.isAdmin()">
+            <h6 class="navbar-heading">Administration</h6>
+            <ul class="navbar-nav mb-4">
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/admin/dashboard" routerLinkActive="active">
+                        <i class="fas fa-chart-pie text-info"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/admin/courts" routerLinkActive="active">
+                        <i class="fas fa-map-marked-alt text-primary"></i> Terrains
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Player -->
+        <div *ngIf="authService.isLoggedIn() && !authService.isAdmin()">
+            <h6 class="navbar-heading">Espace Joueur</h6>
+            <ul class="navbar-nav mb-4">
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/browse-courts" routerLinkActive="active">
+                        <i class="fas fa-calendar-alt text-warning"></i> Réserver
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/my-reservations" routerLinkActive="active">
+                        <i class="fas fa-list-ul text-info"></i> Mes Réservations
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- User Profile (Pinned Bottom) -->
+    <div class="mt-auto" *ngIf="authService.isLoggedIn()">
+        <div class="user-profile-sidebar">
+            <div class="d-flex align-items-center">
+                <div class="avatar avatar-sm bg-gradient-primary text-white shadow-sm mr-2"
+                    style="border: 2px solid #fff;">
+                    {{ (authService.currentUserValue?.nom || 'U').substring(0,1).toUpperCase() }}
+                </div>
+                <div class="min-width-0 flex-grow-1">
+                    <div class="d-flex align-items-center mb-1">
+                        <div class="text-xs font-weight-bold text-dark text-truncate mr-2" style="line-height: 1.2;">
+                            {{ authService.currentUserValue?.nom || 'Joueur' }}
+                        </div>
+                        <span class="badge badge-success px-1 py-0"
+                            style="font-size: 0.5rem; font-weight: 900; letter-spacing: 0.5px;">PRO</span>
+                    </div>
+                    <div class="d-flex align-items-center" style="opacity: 0.7;">
+                        <span class="badge-dot mr-1"><i class="bg-success" style="width: 6px; height: 6px;"></i></span>
+                        <span class="text-xs"
+                            style="font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">En
+                            ligne</span>
+                    </div>
+                </div>
+                <a (click)="logout()" class="ml-2 text-muted cursor-pointer hover-text-danger p-1" title="Déconnexion">
+                    <i class="fas fa-power-off" style="font-size: 0.85rem;"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>

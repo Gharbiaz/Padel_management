@@ -1,0 +1,5 @@
+<div class="toast-container">
+    <div *ngFor="let toast of toasts" class="toast-custom" [ngClass]="'toast-' + toast.type">
+        <span>{{ toast.message }}</span>
+    </div>
+</div>

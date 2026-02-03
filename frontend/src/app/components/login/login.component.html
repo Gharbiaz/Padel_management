@@ -1,0 +1,69 @@
+<div class="bg-gradient-auth">
+    <div class="auth-wrapper container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-8">
+                <div class="card glass-auth-card border-0 animate-premium">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-5">
+                            <div class="icon icon-shape bg-gradient-primary text-white rounded-circle shadow-lg mb-3 mx-auto"
+                                style="width: 4rem; height: 4rem; font-size: 1.5rem; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <h2 class="text-dark font-weight-bold mb-1">Connexion</h2>
+                            <p class="text-muted small uppercase font-weight-bold ls-1">Accédez à votre espace Padel</p>
+                        </div>
+
+                        <div *ngIf="errorMessage" class="alert alert-danger rounded-lg shadow-sm mb-4" role="alert">
+                            <i class="fas fa-exclamation-circle mr-2"></i> {{ errorMessage }}
+                        </div>
+
+                        <form (ngSubmit)="onSubmit()" role="form">
+                            <div class="form-group-premium">
+                                <label>Adresse Email</label>
+                                <div class="input-group">
+                                    <input class="form-control input-premium" placeholder="nom@exemple.com" type="email"
+                                        [(ngModel)]="credentials.email" name="email">
+                                </div>
+                            </div>
+
+                            <div class="form-group-premium position-relative">
+                                <label>Mot de passe</label>
+                                <input class="form-control input-premium input-with-icon" placeholder="••••••••"
+                                    [type]="showPassword ? 'text' : 'password'" [(ngModel)]="credentials.password"
+                                    name="password">
+                                <span class="premium-input-icon" (click)="showPassword = !showPassword">
+                                    <i class="fas" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+                                </span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" id="customCheckLogin" type="checkbox">
+                                    <label class="custom-control-label text-muted small" for="customCheckLogin">Se
+                                        souvenir de moi</label>
+                                </div>
+                                <a routerLink="/forgot-password" class="text-primary small font-weight-bold">Oublié
+                                    ?</a>
+                            </div>
+
+                            <button type="submit" class="btn btn-premium-auth btn-block shadow-lg" [disabled]="loading">
+                                <span *ngIf="loading"><i class="fas fa-spinner fa-spin mr-2"></i> Connexion...</span>
+                                <span *ngIf="!loading">Se Connecter</span>
+                            </button>
+                        </form>
+
+                        <div class="text-center mt-5">
+                            <p class="text-muted small">Vous n'avez pas de compte ?
+                                <a routerLink="/register" class="text-primary font-weight-bold">Créer un profil</a>
+                            </p>
+                            <hr class="my-4 opacity-5">
+                            <a routerLink="/" class="text-muted xsmall uppercase ls-1 font-weight-bold">
+                                <i class="fas fa-arrow-left mr-1"></i> Retour à l'accueil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,115 @@
+<div class="bg-gradient-auth">
+    <div class="auth-wrapper container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-10">
+                <div class="card glass-auth-card border-0 animate-premium">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-5">
+                            <div class="icon icon-shape bg-gradient-primary text-white rounded-circle shadow-lg mb-3 mx-auto"
+                                style="width: 4rem; height: 4rem; font-size: 1.5rem; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <h2 class="text-dark font-weight-bold mb-1">Inscription</h2>
+                            <p class="text-muted small uppercase font-weight-bold ls-1">Rejoignez la communauté Padel
+                                Premium</p>
+                        </div>
+
+                        <div *ngIf="errorMessage" class="alert alert-danger rounded-lg shadow-sm mb-4" role="alert">
+                            <i class="fas fa-exclamation-circle mr-2"></i> {{ errorMessage }}
+                        </div>
+
+                        <form (ngSubmit)="onSubmit()" role="form">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group-premium">
+                                        <label>Nom complet</label>
+                                        <input class="form-control input-premium" placeholder="Aziz Gharbi" type="text"
+                                            [(ngModel)]="userData.nom" name="nom" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group-premium">
+                                        <label>Téléphone</label>
+                                        <input class="form-control input-premium" placeholder="+216 -- --- ---"
+                                            type="tel" [(ngModel)]="userData.telephone" name="telephone" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group-premium">
+                                <label>Adresse Email</label>
+                                <input class="form-control input-premium" placeholder="nom@exemple.com" type="email"
+                                    [(ngModel)]="userData.email" name="email" required>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group-premium">
+                                        <label>Mot de passe</label>
+                                        <input class="form-control input-premium input-with-icon" placeholder="••••••••"
+                                            [type]="showPassword ? 'text' : 'password'" [(ngModel)]="userData.password"
+                                            name="password" required>
+                                        <span class="premium-input-icon" (click)="showPassword = !showPassword">
+                                            <i class="fas" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group-premium">
+                                        <label>Confirmation</label>
+                                        <input class="form-control input-premium input-with-icon" placeholder="••••••••"
+                                            [type]="showConfirmPassword ? 'text' : 'password'"
+                                            [(ngModel)]="confirmPassword" name="confirmPassword" required>
+                                        <span class="premium-input-icon"
+                                            (click)="showConfirmPassword = !showConfirmPassword">
+                                            <i class="fas"
+                                                [ngClass]="showConfirmPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="password-strength-container mb-4 shadow-sm animate-premium">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted small font-weight-bold">Sûreté du compte</span>
+                                    <span class="font-weight-bold text-xs uppercase"
+                                        [ngClass]="'text-' + getPasswordStrength().color.replace('bg-', '')">
+                                        {{ getPasswordStrength().label }}
+                                    </span>
+                                </div>
+                                <div class="strength-meter rounded-pill overflow-hidden" style="height: 6px;">
+                                    <div class="strength-meter-fill h-100 transition-all"
+                                        [ngClass]="getPasswordStrength().color"
+                                        [style.width]="getPasswordStrength().width"></div>
+                                </div>
+                            </div>
+
+                            <div class="custom-control custom-checkbox mb-4">
+                                <input class="custom-control-input" id="customCheckRegister" type="checkbox" required>
+                                <label class="custom-control-label text-muted small mb-0" for="customCheckRegister">
+                                    J'accepte les <a href="#!" class="text-primary font-weight-bold">Conditions
+                                        d'Utilisation</a>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-premium-auth btn-block shadow-lg" [disabled]="loading">
+                                <span *ngIf="loading"><i class="fas fa-spinner fa-spin mr-2"></i> Inscription...</span>
+                                <span *ngIf="!loading">Créer mon compte</span>
+                            </button>
+                        </form>
+
+                        <div class="text-center mt-5">
+                            <p class="text-muted small">Vous avez déjà un compte ?
+                                <a routerLink="/login" class="text-primary font-weight-bold">Se connecter</a>
+                            </p>
+                            <hr class="my-4 opacity-5">
+                            <a routerLink="/" class="text-muted xsmall uppercase ls-1 font-weight-bold">
+                                <i class="fas fa-arrow-left mr-1"></i> Retour à l'accueil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

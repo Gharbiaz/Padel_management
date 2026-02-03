@@ -1,0 +1,133 @@
+<div class="row">
+    <div class="col">
+        <div class="card shadow">
+            <div class="card-header border-0">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h3 class="mb-0">Gestion des Terrains</h3>
+                    </div>
+                    <div class="col text-right">
+                        <button class="btn btn-sm" [class.btn-primary]="!showAddForm" [class.btn-warning]="showAddForm"
+                            (click)="showAddForm = !showAddForm">
+                            {{ showAddForm ? 'Annuler' : '+ Nouveau Terrain' }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Form -->
+            <div class="card-body bg-secondary" *ngIf="showAddForm">
+                <form (ngSubmit)="addTerrain()">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-control-label">Nom</label>
+                            <input type="text" class="form-control form-control-alternative"
+                                [(ngModel)]="newTerrain.nom" name="nom" required>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-control-label">Type</label>
+                            <select class="form-control form-control-alternative" [(ngModel)]="newTerrain.type"
+                                name="type">
+                                <option value="INTERIEUR">Intérieur</option>
+                                <option value="EXTERIEUR">Extérieur</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-control-label">Prix Horaire (DT)</label>
+                            <input type="number" class="form-control form-control-alternative"
+                                [(ngModel)]="newTerrain.prixHoraire" name="prix" required>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-control-label">Disponible</label>
+                            <select class="form-control form-control-alternative" [(ngModel)]="newTerrain.disponible"
+                                name="disponible">
+                                <option [value]="true">Oui</option>
+                                <option [value]="false">Non</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <button type="submit" class="btn btn-success">Confirmer l'ajout</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="table-premium-wrapper animate-fade-in">
+                <table class="table table-premium align-items-center table-flush">
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Nom</th>
+                            <th scope="col">Type</th>
+                            <th scope="col">Prix/Heure</th>
+                            <th scope="col">Disponible</th>
+                            <th scope="col" class="text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let terrain of terrains">
+                            <td class="font-weight-bold text-muted">#{{ terrain.idTerrain }}</td>
+                            <td>
+                                <span *ngIf="editingTerrain?.idTerrain !== terrain.idTerrain"
+                                    class="font-weight-bold text-primary">{{ terrain.nom }}</span>
+                                <input *ngIf="editingTerrain?.idTerrain === terrain.idTerrain" type="text"
+                                    class="form-control form-control-sm" [(ngModel)]="editingTerrain.nom">
+                            </td>
+                            <td>
+                                <span *ngIf="editingTerrain?.idTerrain !== terrain.idTerrain">{{ terrain.type }}</span>
+                                <select *ngIf="editingTerrain?.idTerrain === terrain.idTerrain"
+                                    class="form-control form-control-sm" [(ngModel)]="editingTerrain.type">
+                                    <option value="INTERIEUR">Intérieur</option>
+                                    <option value="EXTERIEUR">Extérieur</option>
+                                </select>
+                            </td>
+                            <td>
+                                <span *ngIf="editingTerrain?.idTerrain !== terrain.idTerrain"
+                                    class="font-weight-bold">{{ terrain.prixHoraire }}
+                                    DT</span>
+                                <input *ngIf="editingTerrain?.idTerrain === terrain.idTerrain" type="number"
+                                    class="form-control form-control-sm" [(ngModel)]="editingTerrain.prixHoraire">
+                            </td>
+                            <td>
+                                <span *ngIf="editingTerrain?.idTerrain !== terrain.idTerrain" class="badge"
+                                    [class.badge-success]="terrain.disponible"
+                                    [class.badge-danger]="!terrain.disponible">
+                                    {{ terrain.disponible ? 'Oui' : 'Non' }}
+                                </span>
+                                <select *ngIf="editingTerrain?.idTerrain === terrain.idTerrain"
+                                    class="form-control form-control-sm" [(ngModel)]="editingTerrain.disponible">
+                                    <option [value]="true">Oui</option>
+                                    <option [value]="false">Non</option>
+                                </select>
+                            </td>
+                            <td class="text-right">
+                                <div *ngIf="editingTerrain?.idTerrain !== terrain.idTerrain">
+                                    <button class="btn btn-sm btn-icon btn-outline-info action-btn"
+                                        (click)="startEdit(terrain)" title="Modifier">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-icon btn-outline-danger action-btn"
+                                        (click)="deleteTerrain(terrain.idTerrain)" title="Supprimer">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                                <div *ngIf="editingTerrain?.idTerrain === terrain.idTerrain">
+                                    <button class="btn btn-sm btn-success mr-2" (click)="saveEdit()">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-secondary" (click)="cancelEdit()">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div *ngIf="loading" class="text-center py-4">
+                <div class="spinner-border text-primary"></div>
+            </div>
+        </div>
+    </div>
+</div>

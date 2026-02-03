@@ -1,0 +1,76 @@
+<div class="row">
+    <div class="col">
+        <div class="card shadow">
+            <div class="card-header border-0 bg-white">
+                <h3 class="mb-0">Réserver un Terrain de Padel</h3>
+            </div>
+
+            <div class="card-body">
+                <div *ngIf="message" class="alert" [class.alert-success]="messageType === 'success'"
+                    [class.alert-danger]="messageType === 'danger'">
+                    {{ message }}
+                </div>
+
+                <div *ngIf="loading" class="spinner"></div>
+
+                <div class="row" *ngIf="!loading">
+                    <div class="col-xl-4 col-md-6 mb-4" *ngFor="let terrain of terrains">
+                        <div class="card border-0 shadow-sm h-100"
+                            [class.border-primary]="selectedTerrain?.idTerrain === terrain.idTerrain"
+                            (click)="selectTerrain(terrain)" style="cursor: pointer; border-width: 2px !important;">
+
+                            <img *ngIf="terrain.imageUrl" [src]="terrain.imageUrl" class="card-img-top"
+                                style="height: 180px; object-fit: cover;">
+
+                            <div class="card-body">
+                                <h5 class="h3 mb-0">{{ terrain.nom }}</h5>
+                                <div class="my-2">
+                                    <span class="badge badge-pill badge-success"
+                                        *ngIf="terrain.disponible">Disponible</span>
+                                    <span class="badge badge-pill badge-danger"
+                                        *ngIf="!terrain.disponible">Occupé</span>
+                                </div>
+                                <p class="text-sm mb-0"><strong>Type:</strong> {{ terrain.type }}</p>
+                                <p class="text-primary font-weight-bold">{{ terrain.prixHoraire }} DT/heure</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slots Section -->
+                <div *ngIf="selectedTerrain && !loading" class="mt-5 pt-4 border-top">
+                    <h2 class="h4 mb-4">Créneaux disponibles pour <span class="text-primary">{{ selectedTerrain.nom
+                            }}</span></h2>
+
+                    <div *ngIf="creneaux.length === 0" class="alert alert-info">
+                        Aucun créneau disponible pour ce terrain
+                    </div>
+
+                    <div class="row" *ngIf="creneaux.length > 0">
+                        <div class="col-xl-3 col-md-4 mb-3" *ngFor="let creneau of creneaux">
+                            <div class="card border-0 shadow-sm py-3 px-4 text-center"
+                                [class.bg-primary]="selectedCreneau?.idCreneau === creneau.idCreneau"
+                                [class.text-white]="selectedCreneau?.idCreneau === creneau.idCreneau"
+                                (click)="selectCreneau(creneau)" style="cursor: pointer;">
+                                <div class="h5 mb-1"
+                                    [class.text-white]="selectedCreneau?.idCreneau === creneau.idCreneau">
+                                    {{ formatDate(creneau.heureDebut) }}
+                                </div>
+                                <div class="text-xs"
+                                    [class.text-light]="selectedCreneau?.idCreneau === creneau.idCreneau">
+                                    à {{ formatTimeOnly(creneau.heureFin) }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4" *ngIf="selectedCreneau">
+                        <button class="btn btn-primary btn-lg px-5" (click)="makeReservation()">
+                            Confirmer la réservation
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

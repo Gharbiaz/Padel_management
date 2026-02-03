@@ -1,0 +1,48 @@
+<div class="container mt-4">
+    <h2 class="mb-4">✅ Approbation des Réservations</h2>
+
+    <div *ngIf="loading" class="text-center">
+        <div class="spinner-border"></div>
+    </div>
+
+    <div *ngIf="!loading && pendingReservations.length === 0" class="alert alert-info">
+        Aucune réservation en attente d'approbation.
+    </div>
+
+    <div *ngIf="!loading && pendingReservations.length > 0" class="table-premium-wrapper animate-fade-in">
+        <table class="table table-premium align-items-center table-flush">
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Adhérent</th>
+                    <th scope="col">Terrain</th>
+                    <th scope="col">Créneau</th>
+                    <th scope="col">Date Réservation</th>
+                    <th scope="col" class="text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let reservation of pendingReservations">
+                    <td class="font-weight-bold text-muted">#{{ reservation.idReservation }}</td>
+                    <td class="font-weight-bold text-dark">{{ reservation.adherent?.nom || 'N/A' }} <small
+                            class="text-muted">({{ reservation.adherent?.email }})</small></td>
+                    <td>{{ reservation.terrain?.nom || 'N/A' }}</td>
+                    <td>
+                        <span class="text-muted"><i class="far fa-clock mr-1"></i></span>
+                        {{ reservation.creneau?.heureDebut }} - {{ reservation.creneau?.heureFin }}
+                    </td>
+                    <td>{{ reservation.dateReservation | date:'short' }}</td>
+                    <td class="text-right">
+                        <button class="btn btn-sm btn-success mr-2"
+                            (click)="approveReservation(reservation.idReservation)">
+                            ✓ Approuver
+                        </button>
+                        <button class="btn btn-sm btn-danger" (click)="rejectReservation(reservation.idReservation)">
+                            ✗ Refuser
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

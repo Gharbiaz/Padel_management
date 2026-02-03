@@ -1,0 +1,31 @@
+<app-navbar></app-navbar>
+
+<div class="main-content">
+    <!-- Top Navbar (Persistent) -->
+    <app-top-navbar *ngIf="authService.isLoggedIn()"></app-top-navbar>
+
+    <!-- Header with Background -->
+    <div class="header-premium pb-8 pt-5 pt-md-8" *ngIf="authService.isLoggedIn()">
+        <div class="container-fluid header-content-inner">
+            <div class="header-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h1 class="display-3 text-white font-weight-bold mb-0 animate-premium">
+                            Bonjour, {{ authService.currentUserValue?.nom || 'Joueur' }} ! 👋
+                        </h1>
+                        <p class="text-white opacity-9 mt-3 mb-0 font-weight-bold ls-1 uppercase text-xs">
+                            <i class="fas fa-crown text-warning mr-2"></i> Membre Premium • Padel Club
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Content -->
+    <div [class.container-fluid]="authService.isLoggedIn()" [class.mt--7]="authService.isLoggedIn()"
+        style="position: relative; z-index: 10;">
+        <router-outlet></router-outlet>
+        <app-footer *ngIf="authService.isLoggedIn()"></app-footer>
+    </div>
+</div>
